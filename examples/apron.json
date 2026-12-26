@@ -1,0 +1,18 @@
+{
+  "source": {"preset":"empty","name":"Фартук · пример сетки","width":704,"height":420,"frames":48,"fps":24},
+  "ops": [
+    {"op":"retime","clip":"clip1","name":"Взмах"},
+    {"op":"image","id":"apron","file":"apron.png","name":"Фартук","x":352,"y":90,"pivot":[264,27]},
+    {"op":"pin","layer":"apron","x":210,"y":25,"fixed":true},
+    {"op":"pin","layer":"apron","x":318,"y":25,"fixed":true},
+    {"op":"keys","layer":"apron","clip":"clip1","keys":[
+      {"frame":0, "x":316,"y":96,"rotation":7},
+      {"frame":10,"x":352,"y":74,"rotation":-3},
+      {"frame":21,"x":385,"y":87,"rotation":-8},
+      {"frame":29,"x":378,"y":92,"rotation":-5},
+      {"frame":39,"x":320,"y":75,"rotation":6}
+    ]},
+    {"op":"cloth","clip":"clip1","layer":"apron","edge":"top","inertia":85,"delay":170,"wave":50,"cycles":2}
+  ],
+  "exports":[{"clip":"clip1","format":"gif","background":"#eee8db","scale":0.75}]
+}

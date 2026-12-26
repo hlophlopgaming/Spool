@@ -1,0 +1,24 @@
+{
+  "source": {"preset": "empty", "name": "Моя анимация", "width": 512, "height": 512, "frames": 24, "fps": 24},
+  "ops": [
+    {"op": "retime", "clip": "clip1", "name": "Анимация 1"},
+    {"op": "image", "id": "image1", "name": "01 Хвост", "file": "PNG/01 Хвост.png", "trim": true},
+    {"op": "image", "id": "image2", "name": "02 Лапки", "file": "PNG/02 Лапки.png", "trim": true},
+    {"op": "image", "id": "image3", "name": "03 Корпус", "file": "PNG/03 Корпус.png", "trim": true},
+    {"op": "image", "id": "image4", "name": "04 Ушки и голова", "file": "PNG/04 Ушки и голова.png", "trim": true},
+    {"op": "image", "id": "image5", "name": "05 Глаза открыты", "file": "PNG/05 Глаза открыты.png", "trim": true},
+    {"op": "image", "id": "image6", "name": "07 Улыбка", "file": "PNG/07 Улыбка.png", "trim": true},
+    {"op": "image", "id": "image7", "name": "09 Правая лапа", "file": "PNG/09 Правая лапа.png", "trim": true},
+    {"op": "image", "id": "image8", "name": "10 Левая лапа", "file": "PNG/10 Левая лапа.png", "trim": true},
+    {"op": "image", "id": "image9", "name": "06 Глаза закрыты", "file": "PNG/06 Глаза закрыты.png", "trim": true},
+    {"op": "image", "id": "image10", "name": "08 Удивление", "file": "PNG/08 Удивление.png", "trim": true},
+    {"op": "bone", "id": "bone1", "name": "Кость · 10 Левая лапа", "length": 86.28441342444184, "x": 315, "y": 291, "rotation": 57.78345394142434},
+    {"op": "layer", "layer": "image8", "parent": "bone1"},
+    {"op": "faceSet", "name": "Глаза", "id": "look1", "parts": ["image5", "image9"], "parent": "image4"},
+    {"op": "smart", "layer": "bone1", "rules": {"poses": [{"angle": -35, "changes": {"image1": {"x": 7, "y": -32, "rotation": -12}}}, {"angle": 57.783, "changes": {}}], "variants": [{"angle": -35, "name": "Удивление", "members": ["image10"]}, {"angle": 0, "name": "Улыбка", "members": ["image6"]}]}},
+    {"op": "keys", "clip": "clip1", "layer": "bone1", "keys": [{"frame": 0, "rotation": 57.78345394142434}, {"frame": 12, "rotation": -35}]},
+    {"op": "shiftKeys", "clip": "clip1", "targets": {"bone1": [12]}, "offset": -3},
+    {"op": "applyExpression", "clip": "clip1", "layer": "look1", "name": "Глаза закрыты", "frame": 5, "duration": 2}
+  ],
+  "exports": [{"format":"godot", "clip":"all"}, {"format":"blender", "clip":"all"}]
+}

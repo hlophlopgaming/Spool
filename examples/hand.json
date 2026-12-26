@@ -1,0 +1,28 @@
+{
+  "source":{"preset":"empty","name":"Кисть · две ветки","width":416,"height":448,"fps":24,"frames":48},
+  "ops":[
+    {"op":"retime","clip":"clip1","name":"Привет"},
+    {"op":"bone","id":"sleeve","name":"Плечо","x":115,"y":348,"length":116,"rotation":-22},
+    {"op":"bone","id":"lower","name":"Предплечье","parent":"sleeve","length":116,"rotation":-68},
+    {"op":"bone","id":"closed","name":"Кулак","parent":"lower","length":45},
+    {"op":"bone","id":"openHand","name":"Ладонь","parent":"lower","length":57},
+    {"op":"bone","id":"tips","name":"Пальцы","parent":"openHand","length":72},
+    {"op":"bone","id":"switchHand","name":"Жест","x":36,"y":60,"length":32,"limits":[0,60]},
+    {"op":"image","id":"armArt","name":"Рукав","file":"../Blender/art/upperArmL.png","pivot":[57,50],"parent":"sleeve","x":0,"y":0,"rotation":-90,"scale":1.35},
+    {"op":"image","id":"lowerArt","name":"Шарнир","file":"../Blender/art/forearmL.png","pivot":[38,28],"parent":"lower","x":0,"y":0,"rotation":-90,"scale":1.35},
+    {"op":"image","id":"closedArt","name":"Сжатая перчатка","file":"../Blender/art/fist.png","pivot":[42,40],"parent":"closed","x":0,"y":0,"rotation":-90,"scale":1.35},
+    {"op":"image","id":"openArt","name":"Раскрытая перчатка","file":"../Blender/art/palm.png","pivot":[43,59],"parent":"openHand","x":0,"y":0,"rotation":90,"scale":1.35},
+    {"op":"image","id":"tipsArt","name":"Пальцы перчатки","file":"../Blender/art/fingers.png","pivot":[53,77],"parent":"tips","x":0,"y":0,"rotation":90,"scale":1.35},
+    {"op":"group","id":"glove","name":"Перчатка","layers":["closedArt","openArt","tipsArt"]},
+    {"op":"group","id":"arm","name":"Рука","layers":["armArt","lowerArt","glove"]},
+    {"op":"smart","layer":"switchHand","rules":{
+      "poses":[{"angle":0,"changes":{}},{"angle":60,"changes":{"lower":{"rotation":-12}}}],
+      "variants":[{"angle":0,"name":"Сжать","members":["closed"]},{"angle":30,"name":"Раскрыть","members":["openHand"]}]
+    }},
+    {"op":"keys","clip":"clip1","layer":"switchHand","keys":[{"frame":0,"rotation":0},{"frame":5,"rotation":0},{"frame":11,"rotation":60},{"frame":36,"rotation":60},{"frame":42,"rotation":0}]},
+    {"op":"keys","clip":"clip1","layer":"sleeve","keys":[{"frame":0,"rotation":-12},{"frame":13,"rotation":-22},{"frame":26,"rotation":-19},{"frame":34,"rotation":-22},{"frame":42,"rotation":-12}]},
+    {"op":"keys","clip":"clip1","layer":"openHand","keys":[{"frame":8,"rotation":0},{"frame":13,"rotation":-18},{"frame":19,"rotation":38},{"frame":25,"rotation":-19},{"frame":31,"rotation":38},{"frame":38,"rotation":0}]},
+    {"op":"keys","clip":"clip1","layer":"tips","keys":[{"frame":8,"rotation":0},{"frame":15,"rotation":-10},{"frame":21,"rotation":12},{"frame":27,"rotation":-10},{"frame":33,"rotation":12},{"frame":38,"rotation":0}]}
+  ],
+  "exports":[{"format":"godot"},{"format":"blender"},{"clip":"clip1","format":"gif","background":"#f3eee4"}]
+}

@@ -1,0 +1,19 @@
+{
+  "source": {"preset":"empty","name":"Фартук · IK и веса","width":704,"height":420,"frames":48,"fps":24},
+  "ops":[
+    {"op":"retime","clip":"clip1","name":"Волна"},
+    {"op":"image","id":"cloth","name":"Фартук","file":"apron.png","x":352,"y":90,"pivot":[264,27]},
+    {"op":"bone","id":"band","name":"Пояс слева","x":138,"y":143,"length":202,"limits":[-42,28]},
+    {"op":"bone","id":"hem","name":"Пояс справа","parent":"band","length":202,"limits":[0,68]},
+    {"op":"ik","layer":"hem","target":"grip","bend":1,"stretch":false},
+    {"op":"skin","layer":"cloth","bones":["band","hem"]},
+    {"op":"weights","layer":"cloth","bone":"hem","x":381,"y":140,"radius":90,"value":1},
+    {"op":"keys","layer":"grip","clip":"clip1","keys":[
+      {"frame":0,"x":542,"y":143},{"frame":12,"x":526,"y":93},
+      {"frame":23,"x":535,"y":144},{"frame":33,"x":514,"y":195},
+      {"frame":43,"x":540,"y":160}
+    ]},
+    {"op":"cloth","clip":"clip1","layer":"cloth","edge":"top","inertia":42,"delay":120,"wave":26,"cycles":2}
+  ],
+  "exports":[{"clip":"clip1","format":"gif","scale":0.75,"background":"#eee8db"}]
+}

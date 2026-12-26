@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2323212c' width='32' height='32' rx='7'/%3E%3Cpath fill='%23b49bfa' d='M5 5h22l-4 7H5zM5 16l22-6v6L5 22zm4 4h18v7H5z'/%3E%3C/svg%3E">
+<title>Spool — 2D-анимация</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg hidden aria-hidden="true"><defs><!--ICONS--></defs></svg>
+<main id="studio">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 33 33" aria-hidden="true"><path fill="#c4affe" d="M5 3h21a2 2 0 0 1 2 2v2L6 13 3 8V5a2 2 0 0 1 2-2Z"/><path fill="#9873ec" d="M6 10h17L6 16zm20 13H9l17-6z"/><path fill="#c4affe" d="M4 16 29 9v7L4 23zm1 10 22-6 3 5v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/></svg>
+      <span>Spool</span>
+    </div>
+    <button data-do="file" class="textBtn" title="Меню проекта" aria-haspopup="menu"><span>Файл</span><i data-i="ChevronDown"></i></button>
+    <span class="divider"></span>
+    <button data-do="undo" title="Отменить · Ctrl Z"><i data-i="Undo2"></i></button>
+    <button data-do="redo" title="Повторить · Ctrl Shift Z"><i data-i="Redo2"></i></button>
+    <span class="divider nameSep"></span><div class="projectTitle"><button data-do="rename" title="Переименовать проект"><span id="projectName"></span><span id="changed" hidden></span><i data-i="Pencil"></i></button></div>
+    <div class="push"></div>
+    <nav class="studioTabs horizontal" aria-label="Мимика и управляющие кости">
+      <button data-do="faceStudio" title="Выбрать, создать или изменить выражение"><i data-i="Smile"></i>Мимика</button>
+      <button data-do="smartStudio" title="Плавные позы и деформация по углу кости"><i data-i="ChartSpline"></i>Smart Bones</button>
+      <button data-do="variantStudio" title="Витрувианские кости и переключение ветвей"><i data-i="SquareStack"></i>Vitruvian Bones</button>
+      <button data-do="panelMenu" aria-haspopup="menu"><i data-i="Bone"></i>Кости<i data-i="ChevronDown"></i></button>
+    </nav>
+    <button data-do="drivers" class="textBtn" title="Управляющие кости, плавные позы и варианты"><i data-i="SlidersHorizontal"></i><span>Управление</span></button>
+    <button data-do="help" title="Справка и горячие клавиши · ?"><i data-i="CircleHelp"></i></button>
+    <span class="divider"></span>
+    <button data-do="save" class="textBtn" title="Сохранить проект · Ctrl S"><i data-i="Save"></i><span>Сохранить</span></button>
+    <button data-do="export" class="primary" title="Экспорт · Ctrl E"><i data-i="Download"></i><span>Экспорт</span></button>
+  </header>
+  <aside id="library" class="panel">
+    <div class="heading"><h2>Анимации</h2><span class="counter" id="clipCount"></span><div class="push"></div><button data-do="addClip" title="Добавить анимацию"><i data-i="Plus"></i></button></div>
+    <div id="clips"></div>
+    <div class="heading layerHeading">
+      <button class="treeTab" data-do="layersView" aria-pressed="true">Слои</button>
+      <button class="treeTab" data-do="bonesView" aria-pressed="false" title="Скелет, кости и IK">Скелет</button><div class="push"></div>
+      <button data-do="drawBone" hidden title="Нарисовать кость в исходной позе"><i data-i="Plus"></i>Кость</button>
+      <button data-do="boneMenu" hidden title="Действия с костью" aria-haspopup="menu"><i data-i="Ellipsis"></i></button>
+      <button data-do="newFolder" title="Создать группу слоёв · Ctrl G"><i data-i="FolderPlus"></i></button>
+      <button data-do="import" title="Добавить рисунок · Ctrl I"><i data-i="ImagePlus"></i></button>
+      <button data-do="layerMenu" title="Действия со слоем" aria-haspopup="menu"><i data-i="Ellipsis"></i></button>
+    </div>
+    <div id="layers" class="scroller"></div>
+  </aside>
+  <section id="view" aria-label="Холст">
+    <canvas id="stage" tabindex="0" aria-label="Сцена анимации. Перетаскивайте части мышью или перемещайте выбранную деталь стрелками."></canvas>
+    <div id="workspaceMode" class="float horizontal" hidden>
+      <button data-do="buildMode" title="Собрать персонажа без записи ключей"><i data-i="Layers"></i>Сборка</button>
+      <button data-do="animateMode" title="Ставить ключи на выбранном кадре"><i data-i="Film"></i>Анимация</button>
+    </div>
+    <section id="welcome" aria-label="Начало работы">
+      <div class="startIcon"><i data-i="Layers"></i></div>
+      <h1>Соберите персонажа</h1>
+      <p>Перетащите сюда PNG по слоям.<br>Каждый файл станет отдельной деталью.</p>
+      <button class="primary" data-do="startImport"><i data-i="ImagePlus"></i>Выбрать рисунки</button>
+      <div class="horizontal"><button data-do="openProject"><i data-i="FolderOpen"></i>Открыть .spool</button><button data-do="openDemo"><i data-i="Sparkles"></i>Пример с Клёпой</button></div>
+    </section>
+    <div id="tools" class="float horizontal">
+      <button data-do="leftPanel" title="Анимации и слои"><i data-i="PanelLeft"></i></button>
+      <button data-tool="select" title="Выбор и перемещение · V"><i data-i="MousePointer2"></i></button>
+      <button data-tool="rotate" title="Вращение · R"><i data-i="RotateCw"></i></button>
+      <button data-tool="pin" title="Управляющие точки · P"><i data-i="MapPin"></i></button>
+      <button data-tool="pan" title="Панорама · H или средняя кнопка мыши"><i data-i="Hand"></i></button>
+    </div>
+    <div id="overlays" class="float horizontal">
+      <button data-do="skeleton" title="Показать суставы и связи · B"><i data-i="Bone"></i></button>
+      <button data-do="onion" title="Соседние кадры · O"><i data-i="Copy"></i></button>
+      <button data-do="grid" title="Точечная сетка · G"><i data-i="Grid2x2"></i></button>
+      <button data-do="bg" title="Фон и направляющие"><i data-i="Blend"></i></button>
+      <button data-do="rightPanel" title="Свойства"><i data-i="SlidersHorizontal"></i></button>
+    </div>
+    <div class="viewinfo"><span id="size"></span><span id="toolHint"></span></div>
+    <div id="zoom" class="float horizontal">
+      <button data-do="zoomOut" title="Отдалить · −"><i data-i="Minus"></i></button>
+      <button data-do="actual" id="zoomVal" title="Исходный размер · 1"></button>
+      <button data-do="zoomIn" title="Приблизить · +"><i data-i="Plus"></i></button>
+      <span class="divider"></span>
+      <button data-do="fit" title="Вписать в окно · 0"><i data-i="Scan"></i></button>
+    </div>
+    <div id="drop" hidden><i data-i="ImagePlus"></i><strong>Добавить на холст</strong><span>PNG, JPEG, WebP или проект Spool</span></div>
+  </section>
+  <aside class="panel" id="properties">
+    <div class="heading">
+      <h2>Свойства</h2><div class="push"></div>
+      <button data-do="rightPanel" title="Скрыть свойства"><i data-i="PanelRightClose"></i></button>
+    </div>
+    <div id="fields" class="scroller"></div>
+  </aside>
+  <section id="timeline" aria-label="Таймлайн">
+    <div id="split" role="separator" aria-label="Высота таймлайна" aria-orientation="horizontal" tabindex="0" title="Тяните для изменения высоты, двойной щелчок вернёт прежний размер"></div>
+    <div id="transport" class="horizontal">
+      <div class="timeTitle">
+        <h2>Таймлайн</h2>
+        <button data-do="timeHelp" title="Как работать с таймлайном"><i data-i="CircleHelp"></i></button>
+        <div class="push"></div>
+        <button data-do="film" title="Показать или скрыть ленту поз"><i data-i="Film"></i></button>
+        <button data-do="expandTime" title="Расширить таймлайн"><i data-i="Maximize"></i></button>
+      </div>
+      <div class="playback horizontal">
+        <button data-do="start" title="К началу · Home"><i data-i="SkipBack"></i></button>
+        <button data-do="prev" title="Предыдущий кадр · ,"><i data-i="ChevronLeft"></i></button>
+        <button data-do="play" title="Пуск или пауза · Пробел" class="play"></button>
+        <button data-do="next" title="Следующий кадр · ."><i data-i="ChevronRight"></i></button>
+        <button data-do="loop" title="Повторять · L"><i data-i="Repeat2"></i></button>
+        <button data-do="speed" title="Скорость просмотра"><span id="rate"></span><i data-i="ChevronDown"></i></button>
+      </div>
+      <div class="readout">
+        <label for="frame">Кадр</label><input id="frame" type="number" aria-label="Текущий кадр" min="1"><span id="total"></span><span id="seconds"></span>
+      </div>
+      <div class="push"></div>
+      <div class="keyTools horizontal">
+        <button data-do="prevKey" title="Предыдущий ключ · ["><i data-i="ChevronsLeft"></i></button>
+        <button data-do="key" title="Добавить ключ · K"><i data-i="DiamondPlus"></i><span>Ключ</span></button>
+        <button data-do="nextKey" title="Следующий ключ · ]"><i data-i="ChevronsRight"></i></button>
+        <button data-do="keyMenu" title="Действия с ключами" aria-haspopup="menu"><i data-i="Ellipsis"></i></button>
+      </div>
+      <div class="push"></div>
+      <div class="timeZoom horizontal">
+        <button data-do="timeOut" title="Уменьшить масштаб времени"><i data-i="Minus"></i></button>
+        <input type="range" id="zoomTrack" min="0" max="100" step="1" value="0" aria-label="Масштаб таймлайна">
+        <button data-do="timeIn" title="Увеличить масштаб времени"><i data-i="Plus"></i></button>
+        <button data-do="timeFit" title="Показать весь клип"><i data-i="Scan"></i></button>
+      </div>
+    </div>
+    <div id="tracks" class="scroller" tabindex="0" role="region" aria-label="Дорожки и ключи. Стрелки влево и вправо меняют кадр. Вверх и вниз меняют дорожку.">
+      <div id="trackGrid">
+        <div id="trackHead">
+          <div class="trackRow" id="filmRow">
+            <div class="lane">
+              <button data-do="timing" title="Название, длительность и частота кадров"><span><strong id="cName" class="ellipsis"></strong><small id="cTiming"></small></span><i data-i="Settings2"></i></button>
+            </div>
+            <div class="strip" id="film" aria-label="Лента поз. Тяните для просмотра движения."></div>
+          </div>
+          <div class="trackRow ruler">
+            <div class="lane filters">
+              <button data-do="filterTracks" aria-haspopup="menu" title="Какие дорожки показывать"><i data-i="ListFilter"></i><span id="filterTitle"></span><i data-i="ChevronDown"></i></button>
+              <input type="search" id="findTrack" hidden aria-label="Поиск дорожки по названию" placeholder="Найти дорожку">
+              <button data-do="findTrack" title="Поиск дорожки · Ctrl F"><i data-i="Search"></i></button>
+            </div>
+            <div class="strip" id="ruler" title="Потяните для перемотки. С Shift задайте отрезок просмотра.">
+              <div id="ticks"></div><span class="needle"></span><span id="currentTick"></span>
+            </div>
+          </div>
+        </div>
+        <div id="lanes"></div>
+        <div class="cursorLine"><div id="spanShade" hidden></div><div id="timeHover" hidden></div><span class="needle"></span><div id="lasso" hidden></div></div>
+      </div>
+    </div>
+    <div id="timeFoot" class="horizontal">
+      <button data-do="selectionMenu" title="Выбор ключей" aria-haspopup="menu"><i data-i="SquareDashedMousePointer"></i><span>Выделить</span><i data-i="ChevronDown"></i></button>
+      <div class="horizontal" id="multiTools" hidden>
+        <b id="pickedCount"></b>
+        <button data-do="earlier" title="На кадр раньше · Alt ←"><i data-i="ArrowLeft"></i><span>1</span></button>
+        <button data-do="later" title="На кадр позже · Alt →"><span>1</span><i data-i="ArrowRight"></i></button>
+        <button data-do="copyKeys" title="Скопировать ключи · Ctrl C"><i data-i="Copy"></i></button>
+        <button data-do="deleteKeys" title="Удалить выбранные ключи · Delete"><i data-i="Trash2"></i></button>
+        <button data-do="endSelection" title="Снять выделение · Esc"><i data-i="X"></i></button>
+      </div>
+      <button data-do="pasteKeys" title="Вставить ключи с текущего кадра · Ctrl V" hidden><i data-i="ClipboardPaste"></i><span>Вставить</span></button>
+      <span class="ellipsis" id="timeHint"></span>
+      <div class="push"></div>
+      <button data-do="playRange" title="Выбрать отрезок для просмотра"><i data-i="Timer"></i><span>Весь клип</span><i data-i="ChevronDown"></i></button>
+      <button data-do="clearRange" title="Вернуться к просмотру всего клипа" hidden><i data-i="X"></i></button>
+    </div>
+    <div id="timeTip" role="status" hidden></div>
+  </section>
+</main>
+<div id="shade" hidden></div>
+<div id="popup" role="menu" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="workbench" aria-labelledby="benchName"></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<input type="file" id="imageFile" accept="image/png,image/webp,image/jpeg" multiple hidden>
+<input type="file" id="projectFile" accept=".spool,.json,application/json" hidden>
+<noscript>Для Spool нужен JavaScript. Откройте этот файл в браузере с включённым JavaScript.</noscript>
+<script>
+'use strict'
+/*SCRIPT*/
+</script>
+</body>
+</html>

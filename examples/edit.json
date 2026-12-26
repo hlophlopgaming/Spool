@@ -1,0 +1,6 @@
+[
+  {"op":"group","id":"front","name":"Передний план","layers":["handL","dress"],"pivot":[244,313]},
+  {"op":"layer","layer":"dress","above":"handL"},
+  {"op":"batch","clip":"idle","targets":{"bow":[0,10,22]},"set":{"scale":1.2}},
+  {"op":"blink","clip":"idle","from":33,"to":8}
+]
